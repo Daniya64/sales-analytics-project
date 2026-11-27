@@ -62,9 +62,9 @@ sales-analytics-project/
 │   └── processed/
 │
 ├── notebooks/
-│   ├── 01_data_cleaning.ipynb
-│   ├── 02_exploratory_data_analysis.ipynb
-│   └── 03_visualizations.ipynb
+│   ├── 01_exploration.ipynb
+│   ├── 02_cleaning.ipynb
+│   └── 03_eda.ipynb
 │
 ├── sql/
 │   ├── 01_schema.sql
@@ -117,3 +117,4 @@ Note: The raw dataset is not included in this repository.
 - [x] Interactive Power BI Dashboard
 - [x] Business Insights Report
 - [x] Project Documentation
+
