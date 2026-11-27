@@ -2,6 +2,8 @@
 
 An end-to-end retail sales and customer analytics project using Python, PostgreSQL, SQL, and Power BI to analyze business performance and identify opportunities to improve profitability.
 
+**Full Analysis:** [Read the Business Insights Report](reports/insights_report.md)
+
 ## Dashboard Preview
 
 ### 1. Executive Overview
@@ -26,15 +28,38 @@ An end-to-end retail sales and customer analytics project using Python, PostgreS
 
 The objective of this project is to understand retail sales performance, identify profitable and loss-making products, analyze customer purchasing behavior, and evaluate the impact of discounts on business profitability.
 
+## Dataset
+
+- **Dataset:** Superstore Sales Dataset
+- **Source:** Kaggle (uploaded by vivek468), originally based on Tableau sample data.
+- **Period:** 2014–2017
+- **Records:** 9,994 original records; 9,993 records after removing one duplicate during cleaning.
+
+The dataset is used for educational and analytical purposes. The raw dataset is not included in this repository. Download the original dataset from its source and place it inside `data/raw/` to reproduce the analysis.
+
 ## Key Insights
 
-- Total Sales: $2.30M
-- Total Profit: $286.41K
-- Overall Profit Margin: 12.47%
+- Total sales reached $2.30M with $286.41K in profit and an overall profit margin of 12.47%.
 - 18.7% of order lines recorded losses.
-- Discounts above 20% were associated with approximately $135K in losses.
-- Loss-making states recorded significantly higher average discounts.
-- Customer and product-level analysis identified opportunities to improve profitability and retention.
+- Order lines with discounts above 20% (13.9% of lines) generated approximately $135K in losses, while the remaining lines generated approximately $422K in profit.
+- Tables generated approximately $13K in profit at discounts up to 20%, but recorded approximately $30.7K in losses above that threshold.
+- The 10 loss-making states averaged a 33.6% discount compared with 4.2% in profitable states.
+- Sean Miller generated approximately $25K in sales but recorded a loss of $1,981, highlighting the impact of high discounts on customer profitability.
+
+## Business Recommendations
+
+1. **Discount Control:** Introduce a standard discount cap of 20%, with manager approval for higher discounts.
+2. **State-Level Discount Limits:** Review discount strategies in Texas, Ohio, Pennsylvania and Illinois.
+3. **Product Pricing:** Reassess pricing and discount policies for loss-making products, particularly Tables and Bookcases.
+4. **Customer Win-Back:** Target previously profitable but inactive customers with personalized retention campaigns.
+
+## Limitations
+
+- The dataset does not include detailed product cost or shipping cost information.
+- The analysis covers only four years of historical data (2014–2017).
+- Discounts are associated with losses, but this observational analysis does not establish causation.
+- Customer segmentation uses relatively simple RFM thresholds and may not capture all customer behavior.
+- Some product IDs are associated with multiple product names, which may affect product-level analysis.
 
 ## Technologies Used
 
@@ -58,7 +83,7 @@ Raw Dataset → Python Data Cleaning → Exploratory Data Analysis → PostgreSQ
 sales-analytics-project/
 │
 ├── data/
-│   ├── raw/
+│   ├── raw/ (not included)
 │   └── processed/
 │
 ├── notebooks/
@@ -67,11 +92,11 @@ sales-analytics-project/
 │   └── 03_eda.ipynb
 │
 ├── sql/
-│   ├── 01_schema.sql
+│   ├── 01_create_table.sql
 │   ├── 02_basic_analysis.sql
 │   ├── 03_advanced_analysis.sql
 │   ├── 04_business_analysis.sql
-│   └── 05_final_analysis.sql
+│   └── 05_rfm_view.sql
 │
 ├── dashboard/
 │   ├── sales_dashboard.pbix
